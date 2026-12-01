@@ -31,7 +31,7 @@ No login. No data stored. 100% safe and private - everything works in your brows
 
 - Khushi - Project Lead & Developer
 - Harshita - Research & Documentation
-- Raghav - Testing & Design
+- Harsh Raghav - Testing & Design
 
 🛠️ Technologies Used
 
