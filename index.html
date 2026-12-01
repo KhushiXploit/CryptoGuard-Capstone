@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault — Secure Message Encryption | Capstone Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: #F8FAFC;
+            color: #0F172A;
+            line-height: 1.6
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        .topbar {
+            background: #0F172A;
+            color: #fff;
+            font-size: 12.5px;
+            padding: 8px 0
+        }
+
+        .topbar-inner {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .topbar-inner span {
+            color: #CBD5E1
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #E2E8F0
+        }
+
+        .nav {
+            max-width: 1160px;
+            margin: auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -.5px
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #0F172A;
+            color: #fff;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 18px
+        }
+
+        .logo small {
+            font-size: 10px;
+            background: #E0E7FF;
+            color: #4338CA;
+            padding: 3px 7px;
+            border-radius: 20px;
+            font-weight: 700;
+            letter-spacing: .5px
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 4px 0
+        }
+
+        .nav-links a:hover {
+            color: #0F172A
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: #2563EB;
+            transition: .3s
+        }
+
+        .nav-links a:hover::after {
+            width: 100%
+        }
+
+        .btn-primary {
+            background: #2563EB;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: .25s
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, .25)
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #0F172A;
+            padding: 10px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid #E2E8F0;
+            cursor: pointer;
+            transition: .25s
+        }
+
+        .btn-secondary:hover {
+            border-color: #2563EB;
+            color: #2563EB;
+            transform: translateY(-1px)
+        }
+
+        .hero {
+            max-width: 1160px;
+            margin: auto;
+            padding: 48px 24px 32px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 32px;
+            align-items: center
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin: 16px 0
+        }
+
+        .hero h1 span {
+            color: #2563EB
+        }
+
+        .hero p {
+            color: #475569;
+            font-size: 16.5px;
+            max-width: 520px
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        .trust {
+            display: flex;
+            gap: 18px;
+            margin-top: 22px;
+            font-size: 12.5px;
+            color: #64748B;
+            font-weight: 500
+        }
+
+        .trust b {
+            color: #0F172A
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, .12);
+            transition: .4s
+        }
+
+        .hero-img-wrap {
+            position: relative
+        }
+
+        .hero-img-wrap:hover .hero-img {
+            transform: scale(1.01);
+            box-shadow: 0 25px 50px rgba(15, 23, 42, .18)
+        }
+
+        .float-card {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            right: 18px;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15)
+        }
+
+        .float-card b {
+            font-size: 14px
+        }
+
+        .float-card span {
+            font-size: 12px;
+            color: #64748B;
+            display: block
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #22C55E;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #DCFCE7
+        }
+
+        .logos {
+            max-width: 1160px;
+            margin: 10px auto 30px;
+            padding: 0 24px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            color: #94A3B8;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .logos span {
+            letter-spacing: .5px
+        }
+
+        .main {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 24px 40px;
+            display: grid;
+            grid-template-columns: 1.65fr .9fr;
+            gap: 24px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 24px;
+            transition: .3s
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(15, 23, 42, .07);
+            border-color: #CBD5E1
+        }
+
+        .card h2 {
+            font-size: 19px;
+            letter-spacing: -.3px
+        }
+
+        .card p.desc {
+            color: #64748B;
+            font-size: 13.5px;
+            margin-top: 4px
+        }
+
+        .card-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            display: block;
+            margin: 16px 0 6px;
+            text-transform: uppercase;
+            letter-spacing: .6px
+        }
+
+        textarea,
+        input,
+        select {
+            width: 100%;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #0F172A;
+            padding: 12px 14px;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            font-family: Inter, sans-serif;
+            transition: .2s
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical
+        }
+
+        textarea:focus,
+        input:focus,
+        select:focus {
+            border-color: #2563EB;
+            background: #fff;
+            box-shadow: 0 0 0 3px #EFF6FF
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .output {
+            background: #0F172A;
+            color: #E2E8F0;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 14px;
+            word-break: break-all;
+            min-height: 62px;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 10px;
+            width: fit-content
+        }
+
+        .tabs button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: #64748B;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s
+        }
+
+        .tabs button.active {
+            background: #fff;
+            color: #0F172A;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08)
+        }
+
+        .pill {
+            font-size: 11px;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600
+        }
+
+        .history {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 160px;
+            overflow: auto
+        }
+
+        .hist {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 10px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-family: monospace;
+            transition: .2s;
+            cursor: pointer
+        }
+
+        .hist:hover {
+            background: #EFF6FF;
+            border-color: #BFDBFE
+        }
+
+        .bar {
+            height: 7px;
+            background: #E2E8F0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: #2563EB;
+            width: 0%;
+            transition: .4s
+        }
+
+        .features {
+            max-width: 1160px;
+            margin: 0 auto 36px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px
+        }
+
+        .f-card {
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: .3s;
+            cursor: pointer
+        }
+
+        .f-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(15, 23, 42, .1);
+            border-color: #BFDBFE
+        }
+
+        .f-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            transition: .4s
+        }
+
+        .f-card:hover img {
+            transform: scale(1.04)
+        }
+
+        .f-card div {
+            padding: 18px
+        }
+
+        .f-card h3 {
+            font-size: 15.5px
+        }
+
+        .f-card p {
+            font-size: 13.5px;
+            color: #64748B;
+            margin-top: 6px;
+            line-height: 1.6
+        }
+
+        .f-card span {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2563EB;
+            letter-spacing: .5px
+        }
+
+        .banner {
+            max-width: 1160px;
+            margin: 0 auto 40px;
+            padding: 0 24px
+        }
+
+        .banner-inner {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .banner-inner img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block
+        }
+
+        .banner-inner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 23, 42, .9) 0%, rgba(15, 23, 42, .5) 60%, transparent 100%)
+        }
+
+        .banner-text {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+            color: #fff
+        }
+
+        .banner-text h2 {
+            font-size: 28px;
+            letter-spacing: -.5px
+        }
+
+        .banner-text p {
+            color: #CBD5E1;
+            margin-top: 8px;
+            max-width: 480px;
+            font-size: 14.5px
+        }
+
+        footer {
+            background: #0F172A;
+            color: #94A3B8;
+            padding: 32px 0;
+            margin-top: 10px
+        }
+
+        .foot {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px
+        }
+
+        .foot b {
+            color: #fff
+        }
+
+        @media(max-width:850px) {
+
+            .hero,
+            .main,
+            .features {
+                grid-template-columns: 1fr
+            }
+
+            .hero h1 {
+                font-size: 34px
+            }
+
+            .hero-img {
+                height: 240px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .row {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="topbar-inner"><span>🔒 Secure • Private • No data leaves your browser</span><span>AES-256 • SHA-256
+                • WebCrypto API</span></div>
+    </div>
+    <header>
+        <div class="nav">
+            <div class="logo">
+                <div class="logo-icon">🔐</div>CryptoVault <small>PRO</small>
+            </div>
+            <div class="nav-links"><a href="#tool">Encryption Tool</a><a href="#lab">Password Lab</a><a
+                    href="#learn">How it Works</a><a href="#features">Features</a></div><button class="btn-primary"
+                onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Try Free →</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div>
+            <span class="badge">● Trusted Encryption • Capstone Project 2026</span>
+            <h1>Protect your messages with <span>bank-grade encryption.</span></h1>
+            <p>Encrypt sensitive messages, generate strong passwords, and understand how hackers try to break them — all
+                in one secure, easy-to-use web app. No signup. No server. 100% private.</p>
+            <div class="hero-btns"><button class="btn-primary"
+                    onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Start Encrypting
+                    →</button><button class="btn-secondary"
+                    onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">How it Works</button>
+            </div>
+            <div class="trust"><span><b>6+</b> Methods</span><span><b>AES-256</b> Military Grade</span><span><b>0</b>
+                    Data Stored</span></div>
+        </div>
+        <div class="hero-img-wrap">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&q=80"
+                alt="Cyber Security">
+            <div class="float-card">
+                <div><b>✓ Message Encrypted</b><span>AES-256 • Just now • 0.04 ms</span></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="logos"><span>🔐 AES-256</span><span>🛡️ SHA-256</span><span>⚡ WebCrypto API</span><span>💻 HTML • CSS •
+            JS</span><span>🔒 100% Client-Side</span></div>
+
+    <div class="main">
+        <div class="card" id="tool">
+            <img class="card-img" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80"
+                alt="Encryption">
+            <h2>Encryption Studio</h2>
+            <p class="desc">Type your message, choose a method, set a password — and get a secure code.</p>
+            <div class="tabs"><button id="tEnc" class="active" onclick="setMode('enc')">🔒 Encrypt</button><button
+                    id="tDec" onclick="setMode('dec')">🔓 Decrypt</button></div>
+            <label>Message / Encrypted Code</label><textarea id="msg"
+                placeholder="Example: Meeting at 5 PM, don't share location"></textarea>
+            <div class="row">
+                <div><label>Secret Password / Key</label><input id="key" type="text" placeholder="e.g. MySecretKey123">
+                </div>
+                <div><label>Encryption Method</label><select id="method">
+                        <option value="aes">AES-256 — Recommended</option>
+                        <option value="vigenere">Vigenère Cipher</option>
+                        <option value="caesar">Caesar Cipher (Shift 3)</option>
+                        <option value="atbash">Atbash Cipher</option>
+                        <option value="base64">Base64 Encoding</option>
+                        <option value="xor">XOR Cipher</option>
+                    </select></div>
+            </div>
+            <div class="row" style="margin-top:16px"><button class="btn-primary" onclick="run()">✨ <span
+                        id="runText">Encrypt Message</span></button><button class="btn-secondary" onclick="copyOut()">📋
+                    Copy Result</button></div>
+            <label>Result <span id="strengthLabel"></span></label>
+            <div class="output" id="out">Your encrypted result will appear here...</div>
+            <div class="bar"><i id="barFill"></i></div>
+            <div style="display:flex;gap:10px;margin-top:14px"><button class="btn-secondary"
+                    onclick="clearAll()">Clear</button><button class="btn-secondary" onclick="saveHistory()">⭐ Save to
+                    History</button></div>
+            <label>Recent History</label>
+            <div class="history" id="history">
+                <div style="color:#94A3B8;font-size:12px">No history yet...</div>
+            </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="card" id="lab">
+                <img class="card-img" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=900&q=80"
+                    style="height:110px">
+                <h2>Password Lab</h2>
+                <p class="desc">Check strength & generate secure passwords.</p>
+                <label>Password Generator</label>
+                <div style="display:flex;gap:8px"><input id="genPass" readonly placeholder="Click Generate"><button
+                        class="btn-primary" style="width:130px;margin:0" onclick="genPass()">Generate</button></div>
+                <label>Check Your Password</label><input id="pwd" placeholder="e.g. Hello@2026" oninput="checkPwd()">
+                <div class="bar"><i id="pwdBar"></i></div>
+                <p id="pwdTxt" style="font-size:13px;margin-top:8px;color:#475569">Enter a password to check...</p>
+                <p id="pwdCrack" style="font-size:12px;color:#D97706;margin-top:4px"></p>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80"
+                    style="height:110px">
+                <h2>Brute Force Simulator</h2>
+                <p class="desc">See how fast a hacker can crack a short password.</p>
+                <label>Try a Short Password (e.g. ab)</label><input id="bruteInput" value="ab"><button
+                    class="btn-primary" style="margin-top:12px" onclick="bruteForce()">Run Attack Simulation</button>
+                <div class="output" id="bruteOut">Attack log will appear here...</div>
+                <p id="bruteTime" style="font-size:12px;color:#64748B;margin-top:8px"></p>
+            </div>
+            <div class="card" id="learn">
+                <h2>How Cryptography Works</h2>
+                <div style="font-size:13.5px;line-height:1.7;color:#475569;margin-top:10px">
+                    <b style="color:#0F172A">Caesar:</b> Shifts each letter by 3 — used by Julius Caesar.<br>
+                    <b style="color:#0F172A">Vigenère:</b> Shifts using a keyword — much harder to break.<br>
+                    <b style="color:#0F172A">AES-256:</b> Used by banks, WhatsApp & governments.
+                </div>
+                <label>SHA-256 Hash Generator</label><input id="hashIn" placeholder="e.g. hello123"
+                    oninput="makeHash()">
+                <div class="output" id="hashOut" style="font-size:11px">Hash will appear here...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features" id="features">
+        <div class="f-card"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&q=80">
+            <div><span>CLASSICAL • 2000 YEARS OLD</span>
+                <h3>Caesar Cipher</h3>
+                <p>Learn the oldest encryption method in history, used by Julius Caesar to send secret military
+                    messages.</p>
+            </div>
+        </div>
+        <div class="f-card"><img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=900&q=80">
+            <div><span>MODERN • BANK GRADE</span>
+                <h3>AES-256 Encryption</h3>
+                <p>The same standard used by banks and WhatsApp. Breaking it would take over 100 years with current
+                    computers.</p>
+            </div>
+        </div>
+        <div class="f-card"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&q=80">
+            <div><span>SECURITY • BEST PRACTICE</span>
+                <h3>Password Safety</h3>
+                <p>Never use 123456. A strong password with symbols, numbers and capitals can save you from 99% of
+                    attacks.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-inner"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&q=80">
+            <div class="banner-text">
+                <h2>Your privacy, in your hands.</h2>
+                <p>Encrypt every message. Use strong passwords. Stay one step ahead of hackers.</p>
+                <div style="margin-top:16px"><button class="btn-primary"
+                        onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Try Encryption
+                        Studio →</button></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="foot">
+            <div><b style="font-size:15px">🔐 CryptoVault</b><br><span style="display:block;margin-top:6px">A Cyber
+                    Security Capstone Project • Built with HTML, CSS, JavaScript & WebCrypto API</span></div>
+            <div style="text-align:right"><span>100% Client-Side • No Data Stored<br>© 2026 CryptoVault</span></div>
+        </div>
+    </footer>
+
+    <script>
+        let mode = 'enc';
+        function setMode(m) { mode = m; document.getElementById('tEnc').classList.toggle('active', m === 'enc'); document.getElementById('tDec').classList.toggle('active', m === 'dec'); document.getElementById('runText').innerText = m === 'enc' ? 'Encrypt Message' : 'Decrypt Message'; }
+        function caesar(t, s) { return t.split('').map(c => { if (c >= 'a' && c <= 'z') return String.fromCharCode((c.charCodeAt(0) - 97 + s + 26) % 26 + 97); if (c >= 'A' && c <= 'Z') return String.fromCharCode((c.charCodeAt(0) - 65 + s + 26) % 26 + 65); return c }).join('') }
+        function atbash(t) { return t.split('').map(c => { if (c >= 'a' && c <= 'z') return String.fromCharCode(219 - c.charCodeAt(0)); if (c >= 'A' && c <= 'Z') return String.fromCharCode(155 - c.charCodeAt(0)); return c }).join('') }
+        function vigenere(t, key, dec) { if (!key) return t; let out = '', j = 0; for (let ch of t) { let k = key[j % key.length].toLowerCase().charCodeAt(0) - 97; if (ch >= 'a' && ch <= 'z') { out += String.fromCharCode((ch.charCodeAt(0) - 97 + (dec ? -k : k) + 26) % 26 + 97); j++ } else if (ch >= 'A' && ch <= 'Z') { out += String.fromCharCode((ch.charCodeAt(0) - 65 + (dec ? -k : k) + 26) % 26 + 65); j++ } else out += ch } return out }
+        function xorC(t, key) { let o = ''; for (let i = 0; i < t.length; i++)o += String.fromCharCode(t.charCodeAt(i) ^ key.charCodeAt(i % key.length)); return btoa(unescape(encodeURIComponent(o))) }
+        function xorD(e, key) { try { let t = decodeURIComponent(escape(atob(e))); let o = ''; for (let i = 0; i < t.length; i++)o += String.fromCharCode(t.charCodeAt(i) ^ key.charCodeAt(i % key.length)); return o } catch (e) { return '❌ Invalid Key / Code!' } }
+        async function getKey(pass) { let enc = new TextEncoder().encode(pass); let hash = await crypto.subtle.digest('SHA-256', enc); return await crypto.subtle.importKey('raw', hash, 'AES-GCM', false, ['encrypt', 'decrypt']) }
+        async function aesEnc(text, pass) { let k = await getKey(pass); let iv = crypto.getRandomValues(new Uint8Array(12)); let ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(text)); let b = new Uint8Array(iv.length + ct.byteLength); b.set(iv); b.set(new Uint8Array(ct), iv.length); return btoa(String.fromCharCode(...b)) }
+        async function aesDec(b64, pass) { try { let raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0)); let iv = raw.slice(0, 12); let ct = raw.slice(12); let k = await getKey(pass); let pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, ct); return new TextDecoder().decode(pt) } catch (e) { return '❌ Wrong Password! Decryption failed.' } }
+        async function run() { let msg = document.getElementById('msg').value; let key = document.getElementById('key').value; let method = document.getElementById('method').value; if (!msg) { alert('Please enter a message first!'); return } if (!key && method !== 'atbash' && method !== 'base64') { alert('Please enter a password!'); return } let start = performance.now(); let res = ''; let isDec = mode === 'dec'; if (method === 'caesar') res = caesar(msg, isDec ? -3 : 3); else if (method === 'atbash') res = atbash(msg); else if (method === 'vigenere') res = vigenere(msg, key, isDec); else if (method === 'base64') { try { res = isDec ? decodeURIComponent(escape(atob(msg))) : btoa(unescape(encodeURIComponent(msg))) } catch (e) { res = '❌ Invalid Base64!' } } else if (method === 'xor') res = isDec ? xorD(msg, key) : xorC(msg, key); else if (method === 'aes') res = isDec ? await aesDec(msg, key) : await aesEnc(msg, key); let time = (performance.now() - start).toFixed(2); document.getElementById('out').innerText = res; document.getElementById('strengthLabel').innerHTML = `<span class="pill">✓ ${time} ms • ${method.toUpperCase()}</span>`; document.getElementById('barFill').style.width = Math.min(100, res.length * 2) + '%'; }
+        function copyOut() { navigator.clipboard.writeText(document.getElementById('out').innerText); alert('Copied!') }
+        function clearAll() { document.getElementById('msg').value = ''; document.getElementById('out').innerText = 'Your encrypted result will appear here...' }
+        function saveHistory() { let h = document.getElementById('history'); let out = document.getElementById('out').innerText; if (out.includes('will appear')) return; let d = document.createElement('div'); d.className = 'hist'; d.innerText = '🔒 ' + out.slice(0, 60) + '...'; h.prepend(d) }
+        function genPass() { let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%'; let p = ''; for (let i = 0; i < 14; i++)p += chars[Math.floor(Math.random() * chars.length)]; document.getElementById('genPass').value = p }
+        function checkPwd() { let p = document.getElementById('pwd').value; let s = 0; if (p.length >= 8) s += 25; if (p.length >= 12) s += 20; if (/[A-Z]/.test(p)) s += 15; if (/[0-9]/.test(p)) s += 15; if (/[^A-Za-z0-9]/.test(p)) s += 25; document.getElementById('pwdBar').style.width = s + '%'; document.getElementById('pwdBar').style.background = s < 40 ? '#EF4444' : s < 75 ? '#F59E0B' : '#22C55E'; document.getElementById('pwdTxt').innerText = s < 40 ? '🔴 Weak — Can be cracked in 1 second' : s < 75 ? '🟡 Medium — Add symbols to make it stronger' : '🟢 Strong — Very hard to crack!'; document.getElementById('pwdCrack').innerText = p ? `Estimated crack time: ${s < 40 ? '1 Second' : s < 75 ? '2 Months' : '100+ Years'}` : '' }
+        async function makeHash() { let t = document.getElementById('hashIn').value; if (!t) { document.getElementById('hashOut').innerText = 'Hash will appear here...'; return } let buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); document.getElementById('hashOut').innerText = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('') }
+        function bruteForce() {
+            let target = document.getElementById('bruteInput').value; let chars = 'abcdefghijklmnopqrstuvwxyz'; let tries = 0; let start = Date.now(); let found = ''; outer: for (let l = 1; l <= target.length; l++) { let arr = new Array(l).fill(0); while (true) { let guess = arr.map(i => chars[i]).join(''); tries++; if (guess === target) { found = guess; break outer } let pos = l - 1; while (pos >= 0) { arr[pos]++; if (arr[pos] < chars.length) break; arr[pos] = 0; pos-- } if (pos < 0) break } } document.getElementById('bruteOut').innerText = `✅ Found: "${found}" | Total tries: ${tries}`; document.getElementById('bruteTime').innerText = `Time taken: ${Date.now() - start} ms — That's why long passwords matter!`
+        }
+    </script>
+</body>
+
+</html>
